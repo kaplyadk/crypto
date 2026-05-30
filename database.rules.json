@@ -1,0 +1,33 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$roomId": {
+        ".read": true,
+        ".write": true,
+        "messages": {
+          ".indexOn": ["ts"],
+          "$msgId": {
+            ".validate": "newData.hasChild('ts') && newData.child('ts').isNumber() && newData.child('ts').val() > 0 && (!newData.hasChild('enc') || newData.child('enc').val().length <= (newData.child('type').val().matches(/^(img|voice)$/) ? 3145728 : 131072)) && (!newData.hasChild('type') || newData.child('type').val().matches(/^(msg|image|img|voice|system)$/))"
+          }
+        },
+        "chat_pres": {
+          "$nick": {
+            ".validate": "$nick.length <= 40 && newData.hasChild('active')"
+          }
+        },
+        "typing": {
+          "$nick": {
+            ".validate": "$nick.length <= 40 && newData.hasChild('ts') && newData.child('ts').isNumber()"
+          }
+        },
+        "push_subs": {
+          "$nick": {
+            ".validate": "$nick.length <= 40 && newData.hasChild('endpoint') && newData.hasChild('p256dh') && newData.hasChild('auth')"
+          }
+        }
+      }
+    }
+  }
+}
